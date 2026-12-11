@@ -4,62 +4,48 @@ SENIOR AI-NATIVE PRODUCT DESIGNER
 
 kevin@kevinkeiper.com | www.kevinkeiper.com | 415-926-1935
 
-Senior AI-native product designer with 10+ years owning ambiguous, data-dense design problems end to end for enterprise and B2B platforms, often as the sole or lead designer with minimal direction. I combine senior product judgment with AI-native execution — designing and shipping real products, not prototypes, using AI as a daily working practice rather than a novelty. I extend and strengthen design systems as I go, and mentor other designers to raise the bar around me. I deliver the business value of design, and the design of business value.
+Product designer with 15+ years turning data-dense, workflow-heavy software into clear tools for the people who use them every day, from insurance underwriting to financial wellness. I research how people actually work, bring stakeholders to the table to frame which problems matter most, then design systematic solutions that connect user needs, data, and business goals. I prototype quickly in Figma and in code, vibecoding working tools with Claude Code to test ideas with real data before they are built. I deliver the business value of design, and the design of business value.
 
 ## SELECTED ACCOMPLISHMENTS
 
-- Designed and validated Neu/x, an AI-copilot concept that generates dynamic, goal-driven user flows, as capstone for a UX-for-AI certification, defining how users interact with an agent, how suggestions are structured, and how follow-on actions chain, then using ListenLabs and CoLoop to synthesize real and AI-generated interviews into a validated direction
-- Built "Opportunity Radar" end to end, a git-versioned AI automation that scores companies by aggregated hiring signals across seven live data sources, prototyping the front end in Figma and building it out working directly with Claude
-- Led design for internal underwriting tools at EMC Insurance, an enterprise B2B platform, owning an ambiguous, data-dense workflow problem end to end while coordinating with product and engineering to implement Angular Material components that closed design-system gaps and reduced rework and UI bugs
-- Led UX for Impact Atlas, combining field research with dashboard and workflow design to make complex, technical data legible as decision support for a poverty-reduction platform in Bangladesh, helping distribute $10M+ in program funds
-- Led design as principal product designer at BrightPlan, building personas and journey maps to guide a financial wellness benefit platform now live in the Google Play Store, contributing to a 55% lift in employee engagement
-- Contributed to Citi Bank's private banking design style guide and component library, and a novel Figma Tokens design-system solution for client Neighborly, extending patterns that engineering teams composed from daily
-- Lead designer for Rocket Lawyer's native mobile app (live in the App Store), designing a structured, multi-step intake flow, including an Ask a Lawyer feature that matched users to attorneys, through journey maps and prototypes
-- Mentored several Springboard bootcamp cohorts with a 100% graduation rate, coaching designers through feedback and critique to raise the standard of their work and connect craft decisions to business value
+- Co-designed EMC Insurance's large-group underwriting tools, turning a data-dense workflow into clear decisions with components that reduced rework and UI bugs
+- Took Opportunity Radar from 0 to 1, a live dashboard that turns hiring signals across companies into actionable scores, explored through greybox layout variants before building
+- Led UX for Impact Atlas, turning a paper tracking process into role-specific views and dashboards for four levels of a poverty-reduction program
+- Built the Design System Drift Auditor with Claude Code, where the AI explains each finding so people can check its reasoning before acting on it
+- Contributed to Citi Bank's private banking component library and built a proof-of-concept Figma Tokens solution for Neighborly
+- Designed BrightPlan's MVP and style guide, with journey maps that guided its financial wellness app, contributing to a 55% lift in employee engagement
+- Built Transitcast with Claude Code, a live data-visualization tool checked against NASA JPL data, now in testing with recruited users
+- Mentored several Springboard UX cohorts to a 100% graduation rate through critique that connected craft decisions to business value
 
-## WORK HISTORY
+## SELECTED EXPERIENCE
 
 **Principal — Homebound.design**
 Aug. 2022 – Present
-*Freelance design studio — website design and build, CRM email campaign management for clients across industries*
+*Freelance studio — client websites, CRM email campaigns, and AI-built products*
 
 **Mentor — Springboard**
 Aug. 2022 – Sep. 2025
-*Education provider — mentored future UX leaders across all design practices, with focused attention on maximizing the business value of design*
+*Education provider — mentored future UX leaders across all design practices*
 
 **UX Strategy Consultant — Apex Systems (EMC Insurance)**
 Aug. 2024 – Nov. 2024
-*Staffing agency engagement — partnered with product, design, and engineering to overhaul large-group insurance underwriting tools*
+*Consulting engagement — overhauled large-group insurance underwriting tools*
 
 **Creative Lead — Photon Infotech**
 Mar. 2022 – Mar. 2024
-*Digital agency — contributed to Citi Bank's private banking design style guide and component library, and a novel Figma Tokens design solution for client Neighborly*
-
-**Product Designer — Best Buy**
-Nov. 2021 – Mar. 2022 (Contract)
-*Retail e-commerce — explored a dynamic, session-personalized site structure that would auto-tailor search results and navigation to each user, a concept now mainstream via AI-driven personalization*
-
-**Lead Product Designer — PG&E**
-May 2018 – Nov. 2018
-*California utility provider — designed a fully mobile contractor tool letting field teams allocate gas, water, and electrical service assignments directly to new construction sites, supporting site planning and build-out coordination*
+*Digital agency — design systems and component libraries for Citi Bank and Neighborly*
 
 **Principal Product Designer — BrightPlan**
 Mar. 2016 – Mar. 2018
-*Fintech startup — designed the MVP of a financial wellness and investment application and its component library, which launched after my departure*
+*Fintech startup — MVP and style guide for a financial wellness and investment app*
 
 **Principal Product Designer — Amplifier Strategies**
 Jul. 2015 – Jan. 2016
-*Digital agency — led UX for a poverty-reduction SaaS platform in Bangladesh, pairing rural field research with dashboard and workflow design*
-
-**Product Designer — PayPal**
-Aug. 2014 – Jun. 2015 (Contract)
-*Fintech — designed a consumer account-funding retention flow for new PayPal accounts, including hand-sketched concepts for attaching funding instruments, to help first-time users get their account funded and active*
+*Digital agency — field research, mobile tools, and decision-support dashboards*
 
 **Sr. Product Designer — Rocket Lawyer**
 Jul. 2012 – Apr. 2014
-*Legal services — owned UX/UI for Rocket Lawyer's native mobile app, translating complex legal workflows into a shipped App Store product*
-
-*Full work history available upon request.*
+*Legal services — first native mobile app*
 
 ## EDUCATION & CERTIFICATIONS
 
