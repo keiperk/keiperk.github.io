@@ -18,13 +18,23 @@ document.querySelectorAll('[data-role-article]').forEach((el) => {
   el.textContent = ROLE_ARTICLE;
 });
 
+// Measure the sticky header so the left rail pins just below it, with
+// breathing room, at whatever height the header actually renders.
+const siteHeader = document.querySelector('.site-header');
+if (siteHeader) {
+  const setHeaderH = () => document.documentElement.style
+    .setProperty('--header-h', siteHeader.offsetHeight + 'px');
+  setHeaderH();
+  window.addEventListener('resize', setHeaderH);
+}
+
 // Scroll-reveal for case study rows and detail-page sections. The fade
 // only applies at all under html.js (see <head>), so a no-JS visitor
 // already sees full content. This still guards the JS-enabled case: any
 // error here, or the observer just never firing, would otherwise leave
 // html.js content stuck at opacity:0 forever.
 try {
-  const rows = document.querySelectorAll('.case-row, .rail-content, .reveal, .detail-section');
+  const rows = document.querySelectorAll('.case-row, .rail-item, .rail-content, .reveal, .detail-section');
 
   if ('IntersectionObserver' in window && rows.length) {
     const revealObserver = new IntersectionObserver((entries, observer) => {
@@ -34,7 +44,7 @@ try {
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
 
     rows.forEach(row => revealObserver.observe(row));
   } else {
@@ -44,12 +54,16 @@ try {
   // Safety net: if anything above silently fails to reveal a row (e.g.
   // it never scrolls into view within a reasonable time on a very tall
   // page), force it visible rather than leave it permanently hidden.
+  // Only reveals rows already on or above the screen, so content further
+  // down still fades in when the visitor scrolls to it.
   window.setTimeout(() => {
-    document.querySelectorAll('.case-row, .rail-content, .reveal, .detail-section')
-      .forEach(row => row.classList.add('is-visible'));
+    document.querySelectorAll('.case-row, .rail-item, .rail-content, .reveal, .detail-section')
+      .forEach(row => {
+        if (row.getBoundingClientRect().top < window.innerHeight) row.classList.add('is-visible');
+      });
   }, 4000);
 } catch {
-  document.querySelectorAll('.case-row, .rail-content, .reveal, .detail-section')
+  document.querySelectorAll('.case-row, .rail-item, .rail-content, .reveal, .detail-section')
     .forEach(row => row.classList.add('is-visible'));
 }
 

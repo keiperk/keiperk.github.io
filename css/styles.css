@@ -263,10 +263,26 @@ html.js .case-row.is-visible { opacity: 1; transform: translateY(0); }
 html.js .rail-content,
 html.js .reveal {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(20px);
 }
 html.js .rail-content.is-visible,
 html.js .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+/* Left rail title fades and rises in; the transform settles at 0, so the
+   sticky pin isn't shifted. The center content follows a beat later, so
+   the title leads. */
+.rail-item { transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1); }
+html.js .rail-item { opacity: 0; transform: translateY(12px); }
+html.js .rail-item.is-visible { opacity: 1; transform: translateY(0); }
+.rail-content { transition-duration: 0.9s; transition-delay: 0.15s; }
+
+/* Reduce motion: no movement or fades, content simply appears. */
+@media (prefers-reduced-motion: reduce) {
+  html.js .case-row, html.js .rail-item, html.js .rail-content,
+  html.js .reveal, html.js .detail-section {
+    opacity: 1; transform: none; transition: none;
+  }
+}
 .case-row:first-of-type { border-top: none; padding-top: var(--sp-3); }
 .case-row:last-child { border-bottom: 1px solid var(--line); }
 .case-row--reverse { grid-template-columns: 1.1fr 0.9fr; }
@@ -865,8 +881,11 @@ html.js .detail-section.is-visible { opacity: 1; transform: translateY(0); }
 .rail-item {
   align-self: start;
   position: sticky;
-  top: 57px; /* site-header's rendered height, so the index number sits flush under it, not the title */
-  padding-top: var(--sp-3);
+  /* Pins just under the sticky site header. --header-h is measured in
+     main.js (the header's height varies with fonts and the CTA button);
+     the fallback is its usual desktop height. */
+  top: var(--header-h, 70px);
+  padding-top: var(--sp-5);
 }
 .rail-item__index {
   display: block;
@@ -894,7 +913,7 @@ html.js .detail-section.is-visible { opacity: 1; transform: translateY(0); }
 }
 @media (max-width: 900px) {
   .rail-row { grid-template-columns: 1fr; gap: var(--sp-4); }
-  .rail-item { position: static; }
+  .rail-item { position: static; padding-top: var(--sp-3); }
 }
 
 /* ==========================================================================
