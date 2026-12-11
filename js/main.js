@@ -165,9 +165,10 @@ if (lightboxImages.length) {
     const img = currentGroup[currentIndex];
     overlayImg.src = img.dataset.full || img.src;
     overlayImg.alt = img.alt || '';
-    // Never enlarge past 100%: one image pixel per screen pixel, so 2x screenshots stay sharp.
-    // Low-res images still open at least as large as they appear on the page.
-    const cap = Math.max(img.naturalWidth / (window.devicePixelRatio || 1), img.getBoundingClientRect().width);
+    // Sharp 2x screenshots open at one image pixel per screen pixel. Lower-res
+    // images (e.g. 1000px wireframes) still open noticeably larger than on the
+    // page, up to 1.6x, trading a little softness for a real enlargement.
+    const cap = Math.max(img.naturalWidth / (window.devicePixelRatio || 1), img.getBoundingClientRect().width * 1.6);
     overlayImg.style.maxWidth = `min(90vw, ${Math.round(cap)}px)`;
     const caption = getCaption(img);
     overlayCaption.textContent = caption;
