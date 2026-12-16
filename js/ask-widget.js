@@ -14,16 +14,22 @@
     color: var(--paper); background: var(--ink); border: 1px solid var(--ink);
     border-radius: 999px; padding: 0 20px; min-height: 48px; cursor: pointer;
     box-shadow: 0 6px 24px rgba(0,0,0,0.18); display: flex; align-items: center; gap: 8px;
+    opacity: 0; transform: translateY(12px); pointer-events: none;
+    transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
   }
+  .askw-btn.is-visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
   .askw-btn svg { width: 16px; height: 16px; stroke: currentColor; }
-  .askw-btn[aria-expanded="true"] { display: none; }
+  .askw-btn.is-visible[aria-expanded="true"] { opacity: 0; transform: translateY(12px); pointer-events: none; }
   .askw-panel {
     position: fixed; right: 20px; bottom: 20px; z-index: 201;
     width: min(420px, calc(100vw - 40px)); height: min(640px, calc(100vh - 40px));
     background: var(--paper); color: var(--ink); border: 1px solid var(--line-strong);
     border-radius: 8px; box-shadow: 0 12px 48px rgba(0,0,0,0.22);
     display: flex; flex-direction: column; overflow: hidden;
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.45s cubic-bezier(0.16,1,0.3,1), transform 0.45s cubic-bezier(0.16,1,0.3,1);
   }
+  .askw-panel.is-open { opacity: 1; transform: translateY(0); }
   .askw-panel[hidden] { display: none; }
   .askw-head { display: flex; align-items: center; justify-content: space-between; gap: 12px;
     padding: 12px 12px 12px 20px; border-bottom: 1px solid var(--line); }
@@ -59,9 +65,16 @@
   .askw-send:disabled { opacity: 0.5; cursor: default; }
   .askw-foot { font-size: 11px; color: var(--muted); padding: 0 12px 10px; line-height: 1.5; }
   .askw-foot a { text-decoration: underline; }
+  @media (prefers-reduced-motion: reduce) {
+    .askw-btn, .askw-panel { transition: none; transform: none; }
+  }
   @media (max-width: 600px) {
-    .askw-btn { right: 16px; bottom: 16px; }
-    .askw-panel { inset: 0; width: 100%; height: 100%; border-radius: 0; border: 0; }
+    body { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+    .askw-btn { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); }
+    .askw-panel { inset: 0; width: 100%; height: 100vh; height: 100dvh; border-radius: 0; border: 0; }
+    .askw-head { padding-top: calc(12px + env(safe-area-inset-top)); }
+    .askw-foot { padding-bottom: calc(10px + env(safe-area-inset-bottom)); font-size: 12px; }
+    html.askw-lock, html.askw-lock body { overflow: hidden; }
   }`;
 
   const style = document.createElement('style');
@@ -157,16 +170,23 @@
     } catch (e) {}
   }
 
+  let closeTimer = null;
   function open() {
+    clearTimeout(closeTimer);
     panel.hidden = false;
+    void panel.offsetWidth; // let the browser register the start state, so the fade runs
+    panel.classList.add('is-open');
+    document.documentElement.classList.add('askw-lock'); // phones: stop the page scrolling behind the panel
     btn.setAttribute('aria-expanded', 'true');
-    input.focus();
+    if (!window.matchMedia('(max-width: 600px)').matches) input.focus();
     body.scrollTop = body.scrollHeight;
   }
   function close() {
-    panel.hidden = true;
+    panel.classList.remove('is-open');
+    document.documentElement.classList.remove('askw-lock');
     btn.setAttribute('aria-expanded', 'false');
     btn.focus();
+    closeTimer = setTimeout(() => { panel.hidden = true; }, 450); // after the fade-out
   }
 
   async function ask(question) {
@@ -174,9 +194,10 @@
     if (busy) return;
     if (!question) { input.focus(); return; }
     busy = true; send.disabled = true; chips.hidden = true;
-    addMsg('user', esc(question));
+    const asked = addMsg('user', esc(question));
     const pending = addMsg('bot', '<span class="askw-thinking">Reading Kevin’s case studies…</span>');
     input.value = '';
+    let answered = null;
     const messages = history.slice(-MAX_HISTORY).concat({ role: 'user', content: question });
     try {
       const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages }) });
@@ -185,14 +206,17 @@
       pending.innerHTML = render(data.reply);
       history = messages.concat({ role: 'assistant', content: data.reply });
       save();
+      answered = asked;
     } catch (err) {
       pending.remove();
       addMsg('error', esc(err.message || 'The assistant couldn’t answer just now.') + ' Your question is back in the box, so you can try again.');
       input.value = question; // never lose what they typed
     } finally {
       busy = false; send.disabled = false;
-      body.scrollTop = body.scrollHeight;
-      input.focus();
+      // Show the answer from its first line, not its last.
+      body.scrollTop = answered ? answered.offsetTop - body.offsetTop - 12 : body.scrollHeight;
+      // On phones, keep the keyboard down so the answer isn't covered.
+      if (window.matchMedia('(max-width: 600px)').matches) input.blur(); else input.focus();
     }
   }
 
@@ -207,4 +231,6 @@
   chips.addEventListener('click', e => { const b = e.target.closest('.askw-chip'); if (b) ask(b.textContent); });
 
   restore();
+  // Fade the button in shortly after the page settles, like other sections.
+  setTimeout(() => requestAnimationFrame(() => btn.classList.add('is-visible')), 400);
 })();
