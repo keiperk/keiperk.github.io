@@ -1238,6 +1238,11 @@ html.js .detail-section.is-visible { opacity: 1; transform: translateY(0); }
 }
 @media (max-width: 767px) {
   .wrap { padding-inline: var(--sp-3); }
+  /* Homepage case studies on phones: no hairlines, snugger rhythm
+     (64px between studies instead of 192px). */
+  .case-row { border-top: none; padding-block: var(--sp-5); }
+  .case-row:first-of-type { padding-top: var(--sp-3); }
+  .case-row:last-child { border-bottom: none; }
   .hero { padding-block: var(--sp-6) var(--sp-6); }
   .hero__meta { gap: var(--sp-5); }
   .hero > .wrap::after { left: var(--sp-3); right: var(--sp-3); }
