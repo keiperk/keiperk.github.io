@@ -267,3 +267,13 @@ if (oppRadarStatNumber) {
   s.defer = true;
   document.body.appendChild(s);
 })();
+
+// Visitor stats: GoatCounter (free, no cookies, no personal data, so no
+// cookie banner). Dashboard: https://kevinkeiper.goatcounter.com
+(function () {
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://gc.zgo.at/count.js';
+  s.setAttribute('data-goatcounter', 'https://kevinkeiper.goatcounter.com/count');
+  document.body.appendChild(s);
+})();

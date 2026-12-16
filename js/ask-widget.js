@@ -170,8 +170,14 @@
     } catch (e) {}
   }
 
+  // Count widget use in GoatCounter as events (no question text is sent).
+  function track(name) {
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, event: true }); } catch (e) {}
+  }
+
   let closeTimer = null;
   function open() {
+    track('agent-opened');
     clearTimeout(closeTimer);
     panel.hidden = false;
     void panel.offsetWidth; // let the browser register the start state, so the fade runs
@@ -207,6 +213,7 @@
       history = messages.concat({ role: 'assistant', content: data.reply });
       save();
       answered = asked;
+      track('agent-question');
     } catch (err) {
       pending.remove();
       addMsg('error', esc(err.message || 'The assistant couldn’t answer just now.') + ' Your question is back in the box, so you can try again.');
