@@ -256,3 +256,14 @@ if (oppRadarStatNumber) {
     })
     .catch(() => { if (statTile) statTile.remove(); });
 }
+
+// "Ask about my work" widget lives in its own file; load it next to this one
+// so every page that includes main.js gets it, whatever its folder depth.
+(function () {
+  const me = document.currentScript;
+  if (!me || !me.src) return;
+  const s = document.createElement('script');
+  s.src = me.src.replace(/main\.js(\?.*)?$/, 'ask-widget.js');
+  s.defer = true;
+  document.body.appendChild(s);
+})();
