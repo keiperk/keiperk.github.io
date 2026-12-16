@@ -318,6 +318,7 @@ html.js .rail-item.is-visible { opacity: 1; transform: translateY(0); }
   border: none;
   background: none;
   border-radius: 0;
+  overflow: visible; /* let the phone's drop shadow fall past the card edge, not clip to a hard line */
   display: flex;
   justify-content: center;
   padding: var(--sp-5) 0;
