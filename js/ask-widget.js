@@ -38,6 +38,11 @@
   .askw-close { width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer;
     border-radius: 4px; color: var(--ink); font-size: 22px; line-height: 1; }
   .askw-close:hover { background: var(--line); }
+  .askw-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+  .askw-reset { height: 44px; padding: 0 10px; border: 0; background: transparent; cursor: pointer; border-radius: 4px;
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+  .askw-reset:hover { background: var(--line); color: var(--ink); }
+  .askw-reset[hidden] { display: none; }
   .askw-body { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
   .askw-intro { font-size: 14px; color: var(--muted); line-height: 1.6; }
   .askw-chips { display: flex; flex-direction: column; gap: 8px; }
@@ -98,7 +103,10 @@
     <div class="askw-head">
       <div><div class="askw-title">Ask my agent about my work</div>
       <div class="askw-sub">AI assistant, answers from my case studies and resume</div></div>
-      <button type="button" class="askw-close" aria-label="Close">&times;</button>
+      <div class="askw-actions">
+        <button type="button" class="askw-reset" hidden>Start over</button>
+        <button type="button" class="askw-close" aria-label="Close">&times;</button>
+      </div>
     </div>
     <div class="askw-body" aria-live="polite">
       <p class="askw-intro">Paste a job description to see which projects fit, or ask a question. It links to its sources, and when something isn’t in my record, it says so.</p>
@@ -123,6 +131,7 @@
   const form = panel.querySelector('.askw-form');
   const input = panel.querySelector('.askw-input');
   const send = panel.querySelector('.askw-send');
+  const reset = panel.querySelector('.askw-reset');
   let busy = false;
   let history = [];
 
@@ -158,13 +167,28 @@
   }
 
   // Remember the conversation while the visitor moves between pages.
-  function save() { try { sessionStorage.setItem(STORE, JSON.stringify(history)); } catch (e) {} }
+  function save() {
+    reset.hidden = history.length === 0;
+    try { sessionStorage.setItem(STORE, JSON.stringify(history)); } catch (e) {}
+  }
+  // Clear the conversation and bring back the sample questions.
+  function startOver() {
+    if (busy) return;
+    history = [];
+    save();
+    body.querySelectorAll('.askw-msg').forEach(el => el.remove());
+    chips.hidden = false;
+    input.value = '';
+    body.scrollTop = 0;
+    if (!window.matchMedia('(max-width: 600px)').matches) input.focus(); else btn.blur();
+  }
   function restore() {
     try {
       const h = JSON.parse(sessionStorage.getItem(STORE) || '[]');
       if (Array.isArray(h) && h.length) {
         history = h;
         chips.hidden = true;
+        reset.hidden = false;
         h.forEach(m => addMsg(m.role === 'user' ? 'user' : 'bot', m.role === 'user' ? esc(m.content) : render(m.content)));
       }
     } catch (e) {}
@@ -229,6 +253,7 @@
 
   btn.addEventListener('click', open);
   panel.querySelector('.askw-close').addEventListener('click', close);
+  reset.addEventListener('click', startOver);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) close(); });
   form.addEventListener('submit', e => { e.preventDefault(); ask(input.value); });
   input.addEventListener('keydown', e => {
