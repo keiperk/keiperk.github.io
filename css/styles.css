@@ -751,6 +751,21 @@ html.js .rail-item.is-visible { opacity: 1; transform: translateY(0); }
   .detail-hero-row { grid-template-columns: 1fr; }
 }
 
+/* About page: headshot in the hero's right column */
+.about-photo {
+  margin: 0;
+  justify-self: end;
+  width: 100%;
+  max-width: 360px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.about-photo img { display: block; width: 100%; height: auto; }
+@media (max-width: 900px) {
+  .about-photo { justify-self: start; max-width: 240px; }
+}
+
 .detail-section {
   padding-block: var(--sp-8);
   border-bottom: 1px solid var(--line);
